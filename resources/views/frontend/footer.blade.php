@@ -6,17 +6,29 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="display-font" style="font-size:28px; color:#fff;">Fries<span style="color:var(--yellow);">NBuns</span></div>
+                <div class="display-font footer-logo">FRIES<span>NBUNS</span></div>
                 <p style="font-size:14px; line-height:1.7;" class="mt-2">
                     {{ $company?->footer_content ?: 'Smashed burgers, loaded fries and shakes, served fresh at locations across the UK. No fuss — just proper tasty burgers.' }}
                 </p>
-                @if (!empty($company?->instagram) || !empty($company?->tiktok))
-                    <div class="d-flex gap-3 mt-3" style="font-size:20px;">
+                @if (!empty($company?->facebook) || !empty($company?->instagram) || !empty($company?->twitter) || !empty($company?->tiktok) || !empty($company?->youtube) || !empty($company?->linkedin))
+                    <div class="footer-social d-flex flex-wrap gap-3 mt-4">
+                        @if (!empty($company?->facebook))
+                            <a href="{{ $company->facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        @endif
                         @if (!empty($company?->instagram))
-                            <a href="{{ $company->instagram }}" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline;"><i class="bi bi-instagram"></i></a>
+                            <a href="{{ $company->instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        @endif
+                        @if (!empty($company?->twitter))
+                            <a href="{{ $company->twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
                         @endif
                         @if (!empty($company?->tiktok))
-                            <a href="{{ $company->tiktok }}" target="_blank" rel="noopener" aria-label="TikTok" style="display:inline;"><i class="bi bi-tiktok"></i></a>
+                            <a href="{{ $company->tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        @endif
+                        @if (!empty($company?->youtube))
+                            <a href="{{ $company->youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        @endif
+                        @if (!empty($company?->linkedin))
+                            <a href="{{ $company->linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                         @endif
                     </div>
                 @endif
@@ -58,6 +70,9 @@
                 @endif
             </div>
         </div>
-        <div class="footer-bottom">&copy; {{ date('Y') }} {{ $company?->copyright ?: 'FriesNBuns. All rights reserved.' }}</div>
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span>&copy; {{ date('Y') }} {{ $company?->copyright ?: 'FriesNBuns. All rights reserved.' }}</span>
+            <span class="footer-tag">slow smashed. served fast.</span>
+        </div>
     </div>
 </footer>

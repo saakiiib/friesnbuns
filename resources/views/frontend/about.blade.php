@@ -15,7 +15,13 @@
     <section class="container py-5">
         <div class="row align-items-center g-4">
             <div class="col-lg-6">
-                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" alt="Inside a FriesNBuns restaurant" class="img-fluid" style="border:3px solid var(--ink); border-radius:20px; box-shadow:7px 7px 0 var(--ink); transform:rotate(-1.5deg);">
+                <div class="photo-tape">
+                    <video class="story-video story-video-ink" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" aria-label="Burgers sizzling on the grill at FriesNBuns">
+                        <source src="https://videos.pexels.com/video-files/8522934/8522934-hd_1920_1080_30fps.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <span class="doodle-caption" style="position:absolute; left:16px; bottom:12px; background:var(--ink); padding:2px 14px; border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;">on the grill, all day</span>
+                </div>
             </div>
             <div class="col-lg-6">
                 <span class="kicker">Since Day One</span>
@@ -37,7 +43,7 @@
     </section>
 
     @if (!empty($stats))
-        <section style="background:var(--ink); color:#fff;">
+        <section class="doodle-dark" style="background-color:var(--ink); color:#fff;">
             <div class="container py-5">
                 <div class="row g-4 text-center">
                     @foreach ($stats as $stat)

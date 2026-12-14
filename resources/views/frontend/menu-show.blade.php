@@ -16,7 +16,7 @@
                 <h1 class="display-font mb-3" style="font-size:clamp(34px,5vw,56px); line-height:1;">{{ $menuItem->name }}</h1>
                 <p class="fs-5 text-muted" style="line-height:1.7;">{{ $menuItem->description }}</p>
                 @if ($menuItem->price)
-                    <p class="food-price mb-3" style="font-size:34px;">£{{ number_format($menuItem->price, 2) }}</p>
+                    <p class="mb-4"><span class="food-price" style="font-size:28px;">£{{ number_format($menuItem->price, 2) }}</span></p>
                 @endif
                 @if ($menuItem->allergens)
                     <p class="small mb-4"><strong>Allergens:</strong> <span class="text-muted">{{ $menuItem->allergens }}. Please tell our team about any allergies before ordering.</span></p>

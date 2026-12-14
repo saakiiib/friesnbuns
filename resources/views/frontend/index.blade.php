@@ -3,13 +3,15 @@
 
 @section('content')
     {{-- HERO --}}
-    <section class="hero-fnb">
+    <section class="hero-fnb hero-home">
+        <svg class="doodle-decor doodle-float d-none d-md-block" style="top:26px; right:31%; --r:14deg;" width="58" height="58" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 4 L37 22 L56 23 L41 35 L46 54 L30 43 L14 54 L19 35 L4 23 L23 22 Z" stroke="#ffc531" stroke-width="3" stroke-linejoin="round" fill="rgba(230,59,46,.35)"/></svg>
+        <svg class="doodle-decor doodle-float d-none d-md-block" style="top:14px; left:16px; --r:-8deg;" width="66" height="66" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 6 a34 34 0 1 1 -34 34 a26 26 0 1 0 26 -26 a18 18 0 1 1 -18 18 a10 10 0 1 0 10 -10" stroke="#e63b2e" stroke-width="3" stroke-linecap="round"/></svg>
         <div class="container py-5">
             <div class="row align-items-center g-4 py-lg-3">
                 <div class="col-lg-7">
                     <span class="kicker">Smashed · Stacked · Saucy</span>
                     <h1 class="hero-title mb-3">
-                        Burgers worth<br>
+                        Burgers <span class="circled">worth</span><br>
                         <span class="hl-yellow">slowing</span> <span class="hl-red">down</span><br>
                         for.
                     </h1>
@@ -21,11 +23,16 @@
                         <a href="{{ route('frontend.menu') }}" class="btn-fnb" @spa>See the Menu</a>
                         <a href="{{ route('frontend.locations') }}" class="btn-fnb btn-fnb-red" @spa>Find a Location</a>
                     </div>
-                    <p class="mt-4 mb-0 small" style="color:#a99b85;"><i class="bi bi-geo-alt me-1"></i> Now serving at {{ App\Models\Location::active()->count() }} locations &amp; counting</p>
+                    <p class="doodle-arrow mt-4 mb-0">
+                        <svg width="64" height="30" viewBox="0 0 64 30" fill="none" aria-hidden="true"><path d="M3 6 C24 2 44 8 56 20 M44 19 L57 22 L53 9" stroke="#ffc531" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span class="doodle-caption">start here — eat happy!</span>
+                    </p>
+                    <p class="mt-3 mb-0 small" style="color:#a99b85;"><i class="bi bi-geo-alt me-1"></i> Now serving at {{ App\Models\Location::active()->count() }} locations &amp; counting</p>
                 </div>
                 <div class="col-lg-5 position-relative">
                     <span class="doodle-note hero-note">100% smashed to order, promise!</span>
                     <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=80" alt="FriesNBuns smashed burger">
+                    <span class="sticker-burst" style="left:-18px; bottom:-20px;" aria-hidden="true">SMASHED<br>FRESH!</span>
                 </div>
             </div>
         </div>
@@ -95,7 +102,13 @@
         <div class="container py-5">
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" alt="Inside a FriesNBuns restaurant" class="img-fluid" style="border:3px solid var(--yellow); border-radius:20px; transform:rotate(-1.5deg);">
+                    <div class="photo-tape">
+                        <video class="story-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" aria-label="Burgers sizzling on the grill at FriesNBuns">
+                            <source src="https://videos.pexels.com/video-files/8522934/8522934-hd_1920_1080_30fps.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <span class="doodle-caption" style="position:absolute; left:16px; bottom:12px; background:var(--ink); padding:2px 14px; border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;">straight off the grill!</span>
+                    </div>
                 </div>
                 <div class="col-lg-6">
                     <span class="kicker">Our Story</span>
@@ -116,7 +129,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
                 <span class="kicker">Dine In · Collect</span>
-                <h2 class="section-title mb-0">Find your nearest FNB</h2>
+                <h2 class="section-title mb-0"><span class="marker-highlight">Find your nearest FNB</span></h2>
             </div>
             <a href="{{ route('frontend.locations') }}" class="btn-fnb btn-fnb-dark" @spa>All Locations</a>
         </div>
@@ -172,7 +185,7 @@
         <section class="container pb-5">
             <div class="text-center mb-4">
                 <span class="kicker">Hot Takes</span>
-                <h2 class="section-title">People are talking</h2>
+                <h2 class="section-title"><span class="marker-highlight">People are talking</span></h2>
             </div>
             <div class="row g-4">
                 @foreach ($testimonials as $t)
@@ -192,8 +205,8 @@
 
     {{-- CLUB CTA --}}
     <section class="container pb-5">
-        <div class="text-center p-4 p-lg-5" style="background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:7px 7px 0 var(--ink);">
-            <h2 class="display-font mb-2" style="font-size:clamp(28px,4vw,46px);">Join the FNB Club</h2>
+        <div class="club-card text-center p-4 p-lg-5" style="border:3px solid var(--ink); border-radius:22px; box-shadow:7px 7px 0 var(--ink);">
+            <h2 class="display-font mb-2" style="font-size:clamp(28px,4vw,46px);">Join the <span class="marker-highlight">FNB Club</span></h2>
             <p class="text-muted mb-4">Exclusive offers, new menu drops and first dibs on new locations. No spam — just tasty.</p>
             <form class="fnb-form d-flex justify-content-center gap-2 flex-wrap" method="POST" action="{{ route('frontend.newsletter.store') }}">
                 @csrf

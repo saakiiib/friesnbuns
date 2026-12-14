@@ -16,11 +16,24 @@
         <li><a href="{{ route('frontend.contact') }}" @spa
                 class="{{ request()->routeIs('frontend.contact') ? 'active' : '' }}">Contact</a></li>
         <li><a href="{{ route('frontend.locations') }}" @spa class="nav-cta">Find Us</a></li>
-        @if (!empty($company?->instagram))
-            <li><a href="{{ $company->instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
-        @endif
-        @if (!empty($company?->tiktok))
-            <li><a href="{{ $company->tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a></li>
+        @if (!empty($company?->facebook) || !empty($company?->instagram) || !empty($company?->twitter) || !empty($company?->tiktok) || !empty($company?->youtube))
+            <li class="nav-socials">
+                @if (!empty($company?->facebook))
+                    <a href="{{ $company->facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                @endif
+                @if (!empty($company?->instagram))
+                    <a href="{{ $company->instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                @endif
+                @if (!empty($company?->twitter))
+                    <a href="{{ $company->twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+                @endif
+                @if (!empty($company?->tiktok))
+                    <a href="{{ $company->tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                @endif
+                @if (!empty($company?->youtube))
+                    <a href="{{ $company->youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                @endif
+            </li>
         @endif
     </ul>
 </nav>

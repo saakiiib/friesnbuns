@@ -12,14 +12,14 @@
 
     <div class="container py-5">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('frontend.menu') }}" @spa class="chip-fnb {{ !request('category') ? 'active' : '' }}">All</a>
+            <div class="menu-filters d-flex flex-wrap gap-3">
+                <a href="{{ route('frontend.menu') }}" @spa class="chip-fnb {{ !request('category') ? 'current' : '' }}">All</a>
                 @foreach ($categories as $category)
                     <a href="{{ route('frontend.menu', ['category' => $category->slug]) }}" @spa
-                        class="chip-fnb {{ request('category') === $category->slug ? 'active' : '' }}">{{ $category->name }}</a>
+                        class="chip-fnb {{ request('category') === $category->slug ? 'current' : '' }}">{{ $category->name }}</a>
                 @endforeach
             </div>
-            <form method="GET" action="{{ route('frontend.menu') }}" class="d-flex gap-2" style="min-width:260px;">
+            <form method="GET" action="{{ route('frontend.menu') }}" class="menu-search d-flex gap-2">
                 @if (request('category'))<input type="hidden" name="category" value="{{ request('category') }}">@endif
                 <input type="text" name="search" value="{{ request('search') }}" class="form-control form-control-fnb" placeholder="Search the menu..." aria-label="Search menu">
                 <button type="submit" class="btn-fnb btn-fnb-dark" style="white-space:nowrap;">Search</button>
