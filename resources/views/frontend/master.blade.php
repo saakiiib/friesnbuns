@@ -123,7 +123,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link href="{{ asset('resources/frontend/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('resources/frontend/css/style.css') }}?v={{ filemtime(public_path('resources/frontend/css/style.css')) }}" rel="stylesheet">
 
     @yield('style')
 
@@ -147,7 +147,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="{{ asset('resources/frontend/js/app.js') }}"></script>
+    <script src="{{ asset('resources/frontend/js/app.js') }}?v={{ filemtime(public_path('resources/frontend/js/app.js')) }}"></script>
 
     @spaEngine
 
