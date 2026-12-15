@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessageMail;
 use App\Models\Category;
 use App\Models\CompanyDetails;
 use App\Models\ContactMessage;
@@ -12,6 +13,8 @@ use App\Models\Offer;
 use App\Models\PageSeo;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use OpenGraph;
 use SEOMeta;
 use Twitter;
@@ -136,13 +139,42 @@ class FrontendController extends Controller
         return spa('frontend.franchising');
     }
 
+    /**
+     * Generate a simple math question for the contact form.
+     * The answer is kept only in the server session (never in the page),
+     * and is one-time use — regenerated after every submit attempt.
+     */
+    private function makeMathQuestion(): string
+    {
+        $op = ['+', '-', '×'][random_int(0, 2)];
+
+        if ($op === '×') {
+            $a = random_int(2, 9);
+            $b = random_int(2, 9);
+            $answer = $a * $b;
+        } elseif ($op === '-') {
+            $a = random_int(5, 15);
+            $b = random_int(2, $a - 1);
+            $answer = $a - $b;
+        } else {
+            $a = random_int(2, 15);
+            $b = random_int(2, 15);
+            $answer = $a + $b;
+        }
+
+        session(['contact_math_answer' => $answer]);
+
+        return "{$a} {$op} {$b}";
+    }
+
     public function contact()
     {
         $locations = Location::active()->get();
+        $mathQuestion = $this->makeMathQuestion();
 
         $this->seo('contact');
 
-        return spa('frontend.contact', compact('locations'));
+        return spa('frontend.contact', compact('locations', 'mathQuestion'));
     }
 
     public function contactStore(Request $request)
@@ -152,15 +184,86 @@ class FrontendController extends Controller
             'email' => 'required|email|max:255',
             'subject' => 'nullable|string|max:255',
             'message' => 'required|string|max:5000',
+            'math_answer' => 'required|integer',
+        ], [
+            'math_answer.required' => 'Please answer the quick math question.',
+            'math_answer.integer' => 'Please enter a number for the math question.',
         ]);
 
-        ContactMessage::create($validated);
+        // One-time check against the server-side session answer.
+        $expected = session('contact_math_answer');
+        session()->forget('contact_math_answer');
+
+        if ($expected === null || (int) $validated['math_answer'] !== (int) $expected) {
+            $question = $this->makeMathQuestion();
+            $error = 'Incorrect answer to the quick math question. Please try again.';
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'message' => $error,
+                    'errors' => ['math_answer' => [$error]],
+                    'math_question' => $question,
+                ], 422);
+            }
+
+            return redirect()->back()->withErrors(['math_answer' => $error])->withInput();
+        }
+
+        // Honeypot (checked AFTER the math answer): humans never see/fill
+        // this field, bots fill everything. Pretend success, save nothing.
+        if (!empty($request->input('url'))) {
+            $question = $this->makeMathQuestion();
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json(['success' => true, 'message' => 'Thanks — your message has been sent. We will get back to you shortly.', 'math_question' => $question]);
+            }
+
+            return redirect()->back()->with('success', 'Thanks — your message has been sent.');
+        }
+
+        unset($validated['math_answer']);
+        $contactMessage = ContactMessage::create($validated);
+        $this->sendContactEmail($contactMessage);
+
+        $question = $this->makeMathQuestion();
 
         if ($request->ajax() || $request->wantsJson()) {
-            return response()->json(['success' => true, 'message' => 'Thanks — your message has been sent. We will get back to you shortly.']);
+            return response()->json(['success' => true, 'message' => 'Thanks — your message has been sent. We will get back to you shortly.', 'math_question' => $question]);
         }
 
         return redirect()->back()->with('success', 'Thanks — your message has been sent.');
+    }
+
+    /**
+     * Email the contact message to the company inbox — but only when mail
+     * is properly configured in .env (real mailer + host set). Otherwise
+     * silently skip: the message is already saved in the database.
+     * Never throws — a mail failure must not break the form submission.
+     */
+    private function sendContactEmail(ContactMessage $message): void
+    {
+        try {
+            $mailer = config('mail.default');
+
+            // Not really configured (defaults): log/array/null mailers or no SMTP host.
+            if (! $mailer || in_array($mailer, ['log', 'array', 'null'], true)) {
+                return;
+            }
+
+            if ($mailer === 'smtp' && empty(config('mail.mailers.smtp.host'))) {
+                return;
+            }
+
+            $to = config('mail.contact_to');
+
+            if (empty($to) || ! filter_var($to, FILTER_VALIDATE_EMAIL)) {
+                return;
+            }
+
+            Mail::to($to)->send(new ContactMessageMail($message));
+        } catch (\Throwable $e) {
+            Log::warning('Contact form email failed: '.$e->getMessage());
+        }
     }
 
     public function newsletterStore(Request $request)

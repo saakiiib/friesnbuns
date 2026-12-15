@@ -6,7 +6,9 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="display-font footer-logo">FRIES<span>NBUNS</span></div>
+                <a href="{{ route('frontend.home') }}" @spa class="footer-logo-link" aria-label="{{ $company?->company_name ?: 'FriesNBuns' }} — home">
+                    <img class="footer-logo-img" src="{{ !empty($company?->footer_logo) ? asset('uploads/company/' . $company->footer_logo) : (!empty($company?->company_logo) ? asset('uploads/company/' . $company->company_logo) : asset('resources/frontend/img/logo-white.png')) }}" alt="{{ $company?->company_name ?: 'FriesNBuns' }}" loading="lazy">
+                </a>
                 <p style="font-size:14px; line-height:1.7;" class="mt-2">
                     {{ $company?->footer_content ?: 'Smashed burgers, loaded fries and shakes, served fresh at locations across the UK. No fuss — just proper tasty burgers.' }}
                 </p>

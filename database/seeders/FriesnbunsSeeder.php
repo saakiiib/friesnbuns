@@ -16,6 +16,9 @@ class FriesnbunsSeeder extends Seeder
     public function run(): void
     {
         CompanyDetails::firstOrCreate([], [
+            'company_logo' => 'friesnbuns_logo.png',
+            'footer_logo' => 'friesnbuns_logo.png',
+            'fav_icon' => 'friesnbuns_favicon.png',
             'company_name' => 'FriesNBuns',
             'business_name' => 'FriesNBuns',
             'about_us' => 'Smashed, stacked and loaded — FriesNBuns serves burgers and fries worth slowing down for.',
@@ -36,6 +39,9 @@ class FriesnbunsSeeder extends Seeder
             'meta_description' => 'FriesNBuns — smashed burgers, loaded fries and shakes. Find your nearest location and explore the menu.',
             'meta_keywords' => 'burgers, fries, smashed burgers, chicken burgers, milkshakes, friesnbuns',
         ])->update([
+            'company_logo' => 'friesnbuns_logo.png',
+            'footer_logo' => 'friesnbuns_logo.png',
+            'fav_icon' => 'friesnbuns_favicon.png',
             'company_name' => 'FriesNBuns',
             'business_name' => 'FriesNBuns',
         ]);

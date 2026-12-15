@@ -34,6 +34,7 @@
                     As we've grown, that hasn't changed. Same grill-first thinking in every kitchen — whether you're
                     grabbing a quick smash burger at the counter or settling into a booth for a long catch-up.
                 </p>
+                <img class="story-logo-sign" src="{{ asset('resources/frontend/img/logo-black.png') }}" alt="FriesNBuns" width="739" height="583" loading="lazy">
                 <div class="d-flex flex-wrap gap-3 mt-4">
                     <a href="{{ route('frontend.menu') }}" class="btn-fnb" @spa>See the Menu</a>
                     <a href="{{ route('frontend.locations') }}" class="btn-fnb btn-fnb-dark" @spa>Find a Location</a>

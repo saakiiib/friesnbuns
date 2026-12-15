@@ -41,8 +41,13 @@ $(document).on('submit', '.fnb-form', function (e) {
         success: function (res) {
             showSuccess(res.message || 'Done!');
             form.trigger('reset');
+            if (res.math_question) $('#math-question').text(res.math_question);
         },
         error: function (xhr) {
+            if (xhr.responseJSON && xhr.responseJSON.math_question) {
+                $('#math-question').text(xhr.responseJSON.math_question);
+                form.find('[name="math_answer"]').val('');
+            }
             if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
                 var first = Object.values(xhr.responseJSON.errors)[0][0];
                 showError(first);

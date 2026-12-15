@@ -206,6 +206,7 @@
     {{-- CLUB CTA --}}
     <section class="container pb-5">
         <div class="club-card text-center p-4 p-lg-5" style="border:3px solid var(--ink); border-radius:22px; box-shadow:7px 7px 0 var(--ink);">
+            <img class="club-logo-img" src="{{ asset('resources/frontend/img/logo-black.png') }}" alt="FriesNBuns" width="739" height="583" loading="lazy">
             <h2 class="display-font mb-2" style="font-size:clamp(28px,4vw,46px);">Join the <span class="marker-highlight">FNB Club</span></h2>
             <p class="text-muted mb-4">Exclusive offers, new menu drops and first dibs on new locations. No spam — just tasty.</p>
             <form class="fnb-form d-flex justify-content-center gap-2 flex-wrap" method="POST" action="{{ route('frontend.newsletter.store') }}">

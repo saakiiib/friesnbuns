@@ -40,8 +40,12 @@
                 <div class="p-4 p-lg-5 h-100" style="background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:7px 7px 0 var(--ink);">
                     <h2 class="display-font mb-2" style="font-size:clamp(26px,3.5vw,38px);">Send us a message</h2>
                     <p class="text-muted mb-4">We usually reply within a couple of working days.</p>
-                    <form class="fnb-form" method="POST" action="{{ route('frontend.contact.store') }}">
+                    <form class="fnb-form" method="POST" action="{{ route('frontend.contact.store') }}" novalidate>
                         @csrf
+                        {{-- honeypot: hidden from humans, bots fill it --}}
+                        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+                            <label>Website <input type="text" name="url" tabindex="-1" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')"></label>
+                        </div>
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold" for="c-name">Your name</label>
@@ -65,6 +69,14 @@
                             <div class="col-12">
                                 <label class="form-label fw-bold" for="c-message">Message</label>
                                 <textarea id="c-message" name="message" required rows="5" class="form-control form-control-fnb" placeholder="How can we help?"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold" for="c-math">Quick check: <span id="math-question">{{ $mathQuestion ?? '?' }}</span> = ?</label>
+                                <input type="number" id="c-math" name="math_answer" required inputmode="numeric" autocomplete="off" class="form-control form-control-fnb @error('math_answer') is-invalid @enderror" placeholder="Your answer">
+                                @error('math_answer')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <span class="doodle-caption pb-2">just to keep the spam bots out — thanks!</span>
                             </div>
                             <div class="col-12">
                                 <button type="submit" class="btn-fnb">Send Message</button>

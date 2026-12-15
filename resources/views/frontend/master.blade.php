@@ -31,7 +31,7 @@
             "@@context": "https://schema.org",
             "@type": "FastFoodRestaurant",
             "name": "{{ $company->company_name ?? config('app.name') }}",
-            "image": "{{ $company->company_logo ? asset('uploads/company/' . $company->company_logo) : '' }}",
+            "image": "{{ $company->company_logo ? asset('uploads/company/' . $company->company_logo) : asset('resources/frontend/img/logo-white.png') }}",
             "description": "{{ $company->meta_description ?? '' }}",
             "servesCuisine": ["Burgers", "Fries", "Chicken"],
             "priceRange": "£",
@@ -113,6 +113,8 @@
 
     @if (!empty($company->fav_icon))
         <link rel="icon" href="{{ asset('uploads/company/' . $company->fav_icon) }}" sizes="48x48">
+    @else
+        <link rel="icon" href="{{ asset('resources/frontend/img/favicon.png') }}" sizes="48x48">
     @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -115,4 +115,8 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    // Where contact-form emails are sent (set CONTACT_TO_EMAIL in .env).
+    // If empty, contact emails are skipped and messages only save to the database.
+    'contact_to' => env('CONTACT_TO_EMAIL'),
+
 ];
