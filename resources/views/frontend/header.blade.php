@@ -1,7 +1,7 @@
 @php $company = App\Models\CompanyDetails::first(); @endphp
 <nav class="site-nav">
     <a href="{{ route('frontend.home') }}" class="logo logo-img" @spa aria-label="{{ $company?->company_name ?: 'FriesNBuns' }} — home">
-        <img src="{{ !empty($company?->company_logo) ? asset('uploads/company/' . $company->company_logo) : asset('resources/frontend/img/logo-white.png') }}" alt="{{ $company?->company_name ?: 'FriesNBuns' }}">
+        <img src="{{ !empty($company?->company_logo) ? asset('uploads/company/' . $company->company_logo) : asset('resources/frontend/img/logo-white.png') }}" width="752" height="594" alt="{{ $company?->company_name ?: 'FriesNBuns' }}">
     </a>
     <button type="button" class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
     <ul class="nav-links">

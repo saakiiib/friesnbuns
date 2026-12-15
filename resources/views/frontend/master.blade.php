@@ -117,17 +117,21 @@
         <link rel="icon" href="{{ asset('resources/frontend/img/favicon.png') }}" sizes="48x48">
     @endif
 
+    <link rel="ard" href="{{ asset('.well-known/ard.json') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&family=Caveat:wght@600..700&family=Permanent+Marker&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link href="{{ asset('resources/frontend/css/style.css') }}?v={{ filemtime(public_path('resources/frontend/css/style.css')) }}" rel="stylesheet">
+    {{-- Custom CSS inlined (no render-blocking request); file is read fresh on every request --}}
+    <style>{!! file_get_contents(public_path('resources/frontend/css/style.css')) !!}</style>
 
     @yield('style')
+    @yield('head')
 
 </head>
 

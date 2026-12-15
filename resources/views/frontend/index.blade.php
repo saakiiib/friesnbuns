@@ -1,6 +1,10 @@
 @extends('frontend.master')
 @section('title', 'Home')
 
+@section('head')
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" fetchpriority="high">
+@endsection
+
 @section('content')
     {{-- HERO --}}
     <section class="hero-fnb hero-home">
@@ -31,7 +35,7 @@
                 </div>
                 <div class="col-lg-5 position-relative">
                     <span class="doodle-note hero-note">100% smashed to order, promise!</span>
-                    <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=80" alt="FriesNBuns smashed burger">
+                    <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" width="900" height="748" fetchpriority="high" decoding="async" alt="FriesNBuns smashed burger">
                     <span class="sticker-burst" style="left:-18px; bottom:-20px;" aria-hidden="true">SMASHED<br>FRESH!</span>
                 </div>
             </div>
@@ -103,7 +107,7 @@
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
                     <div class="photo-tape">
-                        <video class="story-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" aria-label="Burgers sizzling on the grill at FriesNBuns">
+                        <video class="story-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=70" aria-label="Burgers sizzling on the grill at FriesNBuns">
                             <source src="{{ asset('videos/smash-grill.mp4') }}" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>

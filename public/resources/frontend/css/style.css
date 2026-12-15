@@ -172,6 +172,7 @@ html, body { overflow-x: clip; }
 .hero-img {
     width: 100%;
     height: 100%;
+    aspect-ratio: 900 / 748;
     min-height: 340px;
     object-fit: cover;
     border: 3px solid var(--yellow);

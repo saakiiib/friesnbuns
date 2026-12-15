@@ -46,7 +46,7 @@ class FriesnbunsSeeder extends Seeder
             'business_name' => 'FriesNBuns',
         ]);
 
-        $img = fn ($id) => "https://images.unsplash.com/{$id}?auto=format&fit=crop&w=1000&q=80";
+        $img = fn ($id) => "https://images.unsplash.com/{$id}?auto=format&fit=crop&w=500&q=72";
 
         $categories = [
             'Burgers' => 'Smashed beef patties, signature sauces and toasted brioche buns.',
