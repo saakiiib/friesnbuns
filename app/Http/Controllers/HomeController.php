@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContactMessage;
+use App\Models\Location;
+use App\Models\MenuItem;
+use App\Models\NewsletterSubscriber;
+use App\Models\Offer;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
@@ -24,7 +30,19 @@ class HomeController extends Controller
 
     public function adminHome()
     {
-        return spa('admin.pages.dashboard');
+        $stats = [
+            'locations' => Location::count(),
+            'menuItems' => MenuItem::count(),
+            'offers' => Offer::count(),
+            'testimonials' => Testimonial::count(),
+            'subscribers' => NewsletterSubscriber::count(),
+            'messages' => ContactMessage::count(),
+        ];
+
+        $latestMessages = ContactMessage::latest()->take(5)->get();
+        $latestSubscribers = NewsletterSubscriber::latest()->take(5)->get();
+
+        return spa('admin.pages.dashboard', compact('stats', 'latestMessages', 'latestSubscribers'));
     }
 
     public function userHome()

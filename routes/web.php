@@ -22,7 +22,14 @@ Route::fallback(function () {
     return redirect('/');
 });
 
-Auth::routes();
+// Only login/logout are enabled — register, password reset,
+// email verification and password confirm are disabled.
+Auth::routes([
+    'register' => false,
+    'reset' => false,
+    'verify' => false,
+    'confirm' => false,
+]);
 
 Route::get('/', [FrontendController::class, 'index'])->name('frontend.home');
 

@@ -11,9 +11,28 @@ use Yajra\DataTables\Facades\DataTables;
 class PageSeoController extends Controller
 {
     private array $pages = [
-        'about'    => 'About Us',
-        'shop' => 'Shop',
-        'contact'  => 'Contact',
+        'home'        => 'Home',
+        'menu'        => 'Menu',
+        'locations'   => 'Locations',
+        'about'       => 'About Us',
+        'offers'      => "Offers & What's On",
+        'franchising' => 'Franchising',
+        'contact'     => 'Contact',
+        'privacy'     => 'Privacy Policy',
+        'terms'       => 'Terms & Conditions',
+    ];
+
+    // Sensible defaults so every page has unique SEO even before editing.
+    private array $defaults = [
+        'home'        => ['FriesNBuns | Smashed Burgers & Loaded Fries', 'FriesNBuns — smashed burgers, loaded fries and shakes. Find your nearest location and explore the menu.'],
+        'menu'        => ['Menu | FriesNBuns', 'Explore the FriesNBuns menu — smashed burgers, loaded fries, chicken and thick shakes, made fresh to order at every location.'],
+        'locations'   => ['Locations | FriesNBuns', 'Find your nearest FriesNBuns — addresses, opening hours and directions for every smashed burger kitchen.'],
+        'about'       => ['About Us | FriesNBuns', 'The FriesNBuns story — every patty smashed to order, fries twice-cooked, and shakes worth slowing down for.'],
+        'offers'      => ["Offers & What's On | FriesNBuns", 'FriesNBuns deals and what\'s on — limited-time burgers, loaded fries offers and club specials.'],
+        'franchising' => ['Franchising | FriesNBuns', 'Open your own FriesNBuns — franchising opportunities, support and what it takes to smash with us.'],
+        'contact'     => ['Contact Us | FriesNBuns', 'Get in touch with FriesNBuns — questions, feedback, catering or franchising enquiries.'],
+        'privacy'     => ['Privacy Policy | FriesNBuns', 'How FriesNBuns handles your personal data — our privacy policy in plain English.'],
+        'terms'       => ['Terms & Conditions | FriesNBuns', 'FriesNBuns terms and conditions — website use, offers and promotions.'],
     ];
 
     public function index(Request $request)
@@ -21,10 +40,26 @@ class PageSeoController extends Controller
         $validKeys = array_keys($this->pages);
 
         foreach ($this->pages as $key => $label) {
-            PageSeo::firstOrCreate(
+            [$defaultTitle, $defaultDescription] = $this->defaults[$key];
+
+            $record = PageSeo::firstOrCreate(
                 ['page_key' => $key],
-                ['page_label' => $label]
+                [
+                    'page_label'       => $label,
+                    'meta_title'       => $defaultTitle,
+                    'meta_description' => $defaultDescription,
+                ]
             );
+
+            // Backfill any empty fields on existing records with defaults.
+            $record->page_label = $label;
+            if (empty($record->meta_title)) {
+                $record->meta_title = $defaultTitle;
+            }
+            if (empty($record->meta_description)) {
+                $record->meta_description = $defaultDescription;
+            }
+            $record->save();
         }
 
         PageSeo::whereNotIn('page_key', $validKeys)->delete();

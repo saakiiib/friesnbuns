@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use DataTables;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class TestimonialController extends Controller
 {
@@ -14,10 +15,11 @@ class TestimonialController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $testimonials = Testimonial::select(['id', 'name', 'location_name', 'rating', 'status', 'sort_order'])->orderBy('sort_order');
+            $testimonials = Testimonial::select(['id', 'name', 'location_name', 'quote', 'rating', 'status', 'sort_order'])->orderBy('sort_order');
 
             return DataTables::of($testimonials)
                 ->addIndexColumn()
+                ->editColumn('quote', fn ($row) => Str::limit($row->quote, 60))
                 ->addColumn('status', fn ($row) => $this->statusSwitch($row, route('testimonial.toggleStatus'), '#testimonialTable'))
                 ->addColumn('action', fn ($row) => $this->actionDropdown($row, route('testimonial.delete', $row->id), '#testimonialTable'))
                 ->rawColumns(['status', 'action'])

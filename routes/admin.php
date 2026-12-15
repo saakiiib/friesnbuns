@@ -73,6 +73,8 @@ Route::group(['prefix' => 'admin/', 'middleware' => ['auth', 'is_admin']], funct
 
     // Newsletter Subscribers
     Route::get('/subscriber', [SubscriberController::class, 'index'])->name('subscriber.index');
+    Route::get('/subscriber/{id}/edit', [SubscriberController::class, 'edit'])->name('subscriber.edit');
+    Route::post('/subscriber-update', [SubscriberController::class, 'update'])->name('subscriber.update');
     Route::delete('/subscriber/{id}', [SubscriberController::class, 'delete'])->name('subscriber.delete');
     Route::post('/subscriber-status', [SubscriberController::class, 'toggleStatus'])->name('subscriber.toggleStatus');
 

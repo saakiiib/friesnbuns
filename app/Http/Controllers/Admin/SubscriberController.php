@@ -28,6 +28,27 @@ class SubscriberController extends Controller
         return spa('admin.subscriber.index');
     }
 
+    public function edit($id)
+    {
+        return response()->json(NewsletterSubscriber::findOrFail($id));
+    }
+
+    public function update(Request $request)
+    {
+        $subscriber = NewsletterSubscriber::findOrFail($request->codeid);
+
+        $validated = $request->validate([
+            'email' => 'required|email|max:255|unique:newsletter_subscribers,email,' . $subscriber->id,
+            'status' => 'nullable|in:0,1',
+        ]);
+
+        if ($subscriber->update($validated)) {
+            return response()->json(['message' => 'Subscriber updated successfully!'], 200);
+        }
+
+        return response()->json(['message' => 'Failed to update subscriber.'], 500);
+    }
+
     public function delete($id)
     {
         $subscriber = NewsletterSubscriber::find($id);

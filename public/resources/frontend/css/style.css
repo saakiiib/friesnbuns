@@ -807,14 +807,14 @@ main .row > *:nth-child(3n) .quote-card { background: #ffe9a8; }
 /* brand logo images — white on dark bars, black on light paper */
 .site-nav .logo-img { display: inline-flex; align-items: center; transition: transform .2s; }
 .site-nav .logo-img img {
-    height: 52px;
+    height: 74px;
     width: auto;
     display: block;
     filter: drop-shadow(2px 2px 0 rgba(230, 59, 46, .9));
 }
 .site-nav .logo-img:hover { transform: rotate(0deg) scale(1.04); }
 @media (max-width: 991px) {
-    .site-nav .logo-img img { height: 44px; }
+    .site-nav .logo-img img { height: 58px; }
 }
 .footer-logo-link { display: inline-block; margin-bottom: 6px; }
 .footer-logo-img {

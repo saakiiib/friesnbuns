@@ -33,7 +33,7 @@ class FrontendController extends Controller
         $offers = Offer::active()->take(3)->get();
         $testimonials = Testimonial::active()->take(4)->get();
 
-        $this->seo(null, 'FriesNBuns | Smashed Burgers & Loaded Fries');
+        $this->seo('home', 'FriesNBuns | Smashed Burgers & Loaded Fries');
 
         return spa('frontend.index', compact(
             'featuredItems', 'categories', 'locations', 'offers', 'testimonials'
@@ -61,7 +61,7 @@ class FrontendController extends Controller
 
         $items = $itemsQuery->orderBy('sort_order')->orderBy('name')->get();
 
-        $this->seo('menu', 'Menu | FriesNBuns');
+        $this->seo('menu', 'Menu | FriesNBuns', 'Explore the FriesNBuns menu — smashed burgers, loaded fries, chicken and thick shakes, made fresh to order at every location.');
 
         return spa('frontend.menu', compact('items', 'categories'));
     }
@@ -84,7 +84,7 @@ class FrontendController extends Controller
     {
         $locations = Location::active()->get();
 
-        $this->seo('locations', 'Locations | FriesNBuns');
+        $this->seo('locations', 'Locations | FriesNBuns', 'Find your nearest FriesNBuns — addresses, opening hours and directions for every smashed burger kitchen.');
 
         return spa('frontend.locations', compact('locations'));
     }
@@ -117,7 +117,7 @@ class FrontendController extends Controller
             ['icon' => 'bi bi-heart', 'title' => 'Something for everyone', 'text' => 'Beef, chicken, vegan and veggie — plus halal options at selected locations. Check your local page.'],
         ];
 
-        $this->seo('about');
+        $this->seo('about', 'About Us | FriesNBuns', 'The FriesNBuns story — every patty smashed to order, fries twice-cooked, and shakes worth slowing down for.');
 
         return spa('frontend.about', compact('stats', 'values'));
     }
@@ -127,14 +127,14 @@ class FrontendController extends Controller
         $offers = Offer::active()->get();
         $testimonials = Testimonial::active()->take(3)->get();
 
-        $this->seo('offers', 'Offers & What\'s On | FriesNBuns');
+        $this->seo('offers', 'Offers & What\'s On | FriesNBuns', 'FriesNBuns deals and what\'s on — limited-time burgers, loaded fries offers and club specials.');
 
         return spa('frontend.offers', compact('offers', 'testimonials'));
     }
 
     public function franchising()
     {
-        $this->seo(null, 'Franchising | FriesNBuns');
+        $this->seo('franchising', 'Franchising | FriesNBuns', 'Open your own FriesNBuns — franchising opportunities, support and what it takes to smash with us.');
 
         return spa('frontend.franchising');
     }
@@ -172,7 +172,7 @@ class FrontendController extends Controller
         $locations = Location::active()->get();
         $mathQuestion = $this->makeMathQuestion();
 
-        $this->seo('contact');
+        $this->seo('contact', 'Contact Us | FriesNBuns', 'Get in touch with FriesNBuns — questions, feedback, catering or franchising enquiries.');
 
         return spa('frontend.contact', compact('locations', 'mathQuestion'));
     }
@@ -288,7 +288,7 @@ class FrontendController extends Controller
     {
         $company = CompanyDetails::first();
 
-        $this->seo(null, 'Privacy Policy | FriesNBuns');
+        $this->seo('privacy', 'Privacy Policy | FriesNBuns', 'How FriesNBuns handles your personal data — our privacy policy in plain English.');
 
         return spa('frontend.page', ['title' => 'Privacy Policy', 'body' => $company?->privacy_policy]);
     }
@@ -297,7 +297,7 @@ class FrontendController extends Controller
     {
         $company = CompanyDetails::first();
 
-        $this->seo(null, 'Terms & Conditions | FriesNBuns');
+        $this->seo('terms', 'Terms & Conditions | FriesNBuns', 'FriesNBuns terms and conditions — website use, offers and promotions.');
 
         return spa('frontend.page', ['title' => 'Terms & Conditions', 'body' => $company?->terms_and_conditions]);
     }
@@ -308,13 +308,17 @@ class FrontendController extends Controller
 
         $pageSeo = $pageKey ? PageSeo::where('page_key', $pageKey)->first() : null;
 
-        $title = $title ?: ($pageSeo?->meta_title ?: $company?->meta_title);
+        // Admin Page SEO (when filled) wins over the code fallback,
+        // which wins over the global company defaults.
+        $title = $pageSeo?->meta_title ?: $title ?: $company?->meta_title;
 
-        $description = $description ?: ($pageSeo?->meta_description ?: $company?->meta_description);
+        $description = $pageSeo?->meta_description ?: $description ?: $company?->meta_description;
 
-        $keywords = $keywords ?: ($pageSeo?->meta_keywords ?: $company?->meta_keywords);
+        $keywords = $pageSeo?->meta_keywords ?: $keywords ?: $company?->meta_keywords;
 
-        $image = $image ?: ($pageSeo?->meta_image ? asset($pageSeo->meta_image) : ($company?->meta_image ? asset('uploads/company/meta/' . $company->meta_image) : null));
+        $image = $image ?: ($pageSeo?->meta_image ? asset($pageSeo->meta_image) : ($company?->meta_image ? asset('uploads/company/meta/' . $company->meta_image) : asset('resources/frontend/img/favicon.png')));
+
+        OpenGraph::setUrl(url()->current());
 
         if ($title) {
             SEOMeta::setTitle($title);
