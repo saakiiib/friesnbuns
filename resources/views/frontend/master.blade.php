@@ -121,10 +121,7 @@
 
     <link rel="preconnect" href="https://images.unsplash.com">
 
-    {{-- Self-hosted critical fonts: preload highest-priority above-the-fold faces --}}
-    <link rel="preload" href="{{ asset('resources/frontend/fonts/anton.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
-    <link rel="preload" href="{{ asset('resources/frontend/fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
-    <link rel="preload" href="{{ asset('resources/frontend/fonts/permanentmarker.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+    {{-- Critical fonts (Anton/Archivo/Permanent Marker) are embedded as data URIs in the inlined CSS below: zero swap, zero layout shift --}}
 
     <link rel="stylesheet" href="{{ asset('resources/frontend/css/bootstrap.frontend.min.css') }}?v={{ filemtime(public_path('resources/frontend/css/bootstrap.frontend.min.css')) }}">
 
