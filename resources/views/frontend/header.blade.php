@@ -3,8 +3,8 @@
     <a href="{{ route('frontend.home') }}" class="logo logo-img" @spa aria-label="{{ $company?->company_name ?: 'FriesNBuns' }} — home">
         <img src="{{ !empty($company?->company_logo) ? asset('uploads/company/' . $company->company_logo) : asset('resources/frontend/img/logo-white.png') }}" width="752" height="594" alt="{{ $company?->company_name ?: 'FriesNBuns' }}">
     </a>
-    <button type="button" class="nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
-    <ul class="nav-links">
+    <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav"><i class="bi bi-list"></i></button>
+    <ul class="nav-links" id="primary-nav">
         <li><a href="{{ route('frontend.home') }}" @spa
                 class="{{ request()->routeIs('frontend.home') ? 'active' : '' }}">Home</a></li>
         <li><a href="{{ route('frontend.about') }}" @spa

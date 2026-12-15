@@ -7,7 +7,7 @@
 
         <div class="row g-4 mt-3">
             <div class="col-lg-7">
-                <img src="{{ $location->image ?: asset('placeholder.webp') }}" alt="{{ $location->name }}" class="img-fluid mb-4"
+                <img src="{{ \App\Support\ResponsiveImage::url($location->image ?: asset('placeholder.webp'), 1200) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($location->image, [768, 1200, 1600]) }}" sizes="(max-width:991px) 100vw, 620px" decoding="async" alt="{{ $location->name }}" class="img-fluid mb-4"
                     style="border:3px solid var(--ink); border-radius:20px; box-shadow:7px 7px 0 var(--ink); width:100%; height:400px; object-fit:cover;">
 
                 <h1 class="display-font mb-2 d-flex align-items-center gap-3 flex-wrap" style="font-size:clamp(34px,5vw,54px);">
@@ -65,7 +65,7 @@
                 @foreach ($otherLocations as $other)
                     <div class="col-md-6 col-lg-4">
                         <div class="location-card">
-                            <img src="{{ $other->image ?: asset('placeholder.webp') }}" alt="{{ $other->name }}" loading="lazy">
+                            <img src="{{ \App\Support\ResponsiveImage::url($other->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($other->image, [480, 768, 1000]) }}" sizes="(max-width:767px) 100vw, (max-width:991px) 50vw, 400px" alt="{{ $other->name }}" loading="lazy" decoding="async">
                             <div class="p-3">
                                 <h3 class="h5 fw-bold mb-1">{{ $other->name }}</h3>
                                 <p class="text-muted small mb-3"><i class="bi bi-geo-alt me-1"></i>{{ $other->address }}</p>

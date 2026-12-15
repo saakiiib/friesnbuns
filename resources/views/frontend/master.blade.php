@@ -119,13 +119,16 @@
 
     <link rel="ard" href="{{ asset('.well-known/ard.json') }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&family=Caveat:wght@600..700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://images.unsplash.com">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {{-- Self-hosted critical fonts: preload highest-priority above-the-fold faces --}}
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/anton.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/permanentmarker.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('resources/frontend/css/bootstrap.frontend.min.css') }}?v={{ filemtime(public_path('resources/frontend/css/bootstrap.frontend.min.css')) }}">
+
+    <link rel="stylesheet" href="{{ asset('resources/frontend/css/bootstrap-icons.frontend.min.css') }}?v={{ filemtime(public_path('resources/frontend/css/bootstrap-icons.frontend.min.css')) }}">
 
     {{-- Custom CSS inlined (no render-blocking request); file is read fresh on every request --}}
     <style>{!! file_get_contents(public_path('resources/frontend/css/style.css')) !!}</style>
@@ -149,11 +152,7 @@
 
     @include('frontend.footer')
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="{{ asset('resources/frontend/js/app.js') }}?v={{ filemtime(public_path('resources/frontend/js/app.js')) }}"></script>
+    <script src="{{ asset('resources/frontend/js/app.js') }}?v={{ filemtime(public_path('resources/frontend/js/app.js')) }}" defer></script>
 
     @spaEngine
 

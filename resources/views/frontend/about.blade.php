@@ -16,7 +16,7 @@
         <div class="row align-items-center g-4">
             <div class="col-lg-6">
                 <div class="photo-tape">
-                    <video class="story-video story-video-ink" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=70" aria-label="Burgers sizzling on the grill at FriesNBuns">
+                    <video class="story-video story-video-ink" muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=65" aria-label="Burgers sizzling on the grill at FriesNBuns">
                         <source src="{{ asset('videos/smash-grill.mp4') }}" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>

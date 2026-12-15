@@ -16,7 +16,7 @@
                 @foreach ($locations as $location)
                     <div class="col-md-6 col-lg-4">
                         <div class="location-card">
-                            <img src="{{ $location->image ?: asset('placeholder.webp') }}" alt="{{ $location->name }}" loading="lazy">
+                            <img src="{{ \App\Support\ResponsiveImage::url($location->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($location->image, [480, 768, 1000]) }}" sizes="(max-width:767px) 100vw, (max-width:991px) 50vw, 400px" alt="{{ $location->name }}" loading="lazy" decoding="async">
                             <div class="p-4">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <h2 class="h4 display-font mb-1">{{ $location->name }}</h2>

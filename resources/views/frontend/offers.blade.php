@@ -17,7 +17,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="location-card h-100 d-flex flex-column">
                             @if ($offer->image)
-                                <img src="{{ $offer->image }}" alt="{{ $offer->title }}" loading="lazy">
+                                <img src="{{ \App\Support\ResponsiveImage::url($offer->image, 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($offer->image, [480, 768, 1000]) }}" sizes="(max-width:767px) 100vw, (max-width:991px) 50vw, 400px" alt="{{ $offer->title }}" loading="lazy" decoding="async">
                             @endif
                             <div class="p-4 d-flex flex-column flex-grow-1">
                                 <span class="badge-fnb align-self-start mb-2">Limited-time</span>

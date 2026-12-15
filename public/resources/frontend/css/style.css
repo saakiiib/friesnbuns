@@ -1,3 +1,13 @@
+/* Self-hosted fonts with metric-matched fallbacks (prevents layout shift on swap) */
+@font-face { font-family: 'Anton'; src: url('/resources/frontend/fonts/anton.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/resources/frontend/fonts/archivo.woff2') format('woff2-variations'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url('/resources/frontend/fonts/caveat.woff2') format('woff2-variations'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Permanent Marker'; src: url('/resources/frontend/fonts/permanentmarker.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Anton Fallback'; src: local('Arial'); ascent-override: 117.63%; descent-override: 32.91%; line-gap-override: 0%; size-adjust: 80.58%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'); ascent-override: 87.80%; descent-override: 21.00%; line-gap-override: 0%; size-adjust: 103.74%; }
+@font-face { font-family: 'Caveat Fallback'; src: local('Arial'); ascent-override: 96.00%; descent-override: 30.00%; line-gap-override: 0%; size-adjust: 75.44%; }
+@font-face { font-family: 'Permanent Marker Fallback'; src: local('Arial'); ascent-override: 110.94%; descent-override: 31.74%; line-gap-override: 3.03%; size-adjust: 104.36%; }
+
 :root {
     --ink: #161310;
     --cream: #fff6e9;
@@ -12,7 +22,7 @@
 * { box-sizing: border-box; }
 
 body {
-    font-family: 'Archivo', 'Segoe UI', sans-serif;
+    font-family: 'Archivo', 'Archivo Fallback', 'Segoe UI', sans-serif;
     background-color: var(--cream);
     /* notebook dot-paper */
     background-image: radial-gradient(rgba(22, 19, 16, .07) 1.5px, transparent 1.6px);
@@ -26,7 +36,7 @@ html, body { overflow-x: clip; }
 ::selection { background: var(--yellow); color: var(--ink); }
 
 .display-font {
-    font-family: 'Anton', 'Archivo', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', 'Archivo', 'Archivo Fallback', sans-serif;
     text-transform: uppercase;
     letter-spacing: .02em;
 }
@@ -47,7 +57,7 @@ html, body { overflow-x: clip; }
 
 .site-nav .logo {
     color: #fff;
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: 26px;
     text-decoration: none;
     letter-spacing: .04em;
@@ -162,7 +172,7 @@ html, body { overflow-x: clip; }
     overflow: hidden;
 }
 .hero-fnb .hero-title {
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: clamp(44px, 8vw, 96px);
     line-height: .95;
     text-transform: uppercase;
@@ -171,9 +181,8 @@ html, body { overflow-x: clip; }
 .hero-fnb .hero-title .hl-red { color: var(--red); }
 .hero-img {
     width: 100%;
-    height: 100%;
+    height: auto;
     aspect-ratio: 900 / 748;
-    min-height: 340px;
     object-fit: cover;
     border: 3px solid var(--yellow);
     border-radius: 24px;
@@ -192,7 +201,7 @@ html, body { overflow-x: clip; }
 }
 .marquee-track {
     display: inline-block;
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: 20px;
     text-transform: uppercase;
     letter-spacing: .06em;
@@ -201,7 +210,7 @@ html, body { overflow-x: clip; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .section-title {
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: clamp(30px, 5vw, 52px);
     text-transform: uppercase;
     line-height: 1;
@@ -243,7 +252,7 @@ html, body { overflow-x: clip; }
     border-bottom: 2px solid var(--ink);
 }
 .food-card .card-body-fnb { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-.food-price { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--red); }
+.food-price { font-family: 'Anton', 'Anton Fallback', sans-serif; font-size: 22px; color: var(--red); }
 
 .location-card {
     background: #fff;
@@ -320,7 +329,7 @@ html, body { overflow-x: clip; }
 
 .site-footer h2 {
     color: #fff;
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Archivo', 'Archivo Fallback', sans-serif;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .16em;
@@ -373,7 +382,7 @@ html, body { overflow-x: clip; }
 .footer-social a:nth-child(2):hover { color: #fff; }
 
 .footer-tag {
-    font-family: 'Caveat', cursive;
+    font-family: 'Caveat', 'Caveat Fallback', cursive;
     font-size: 22px;
     font-weight: 700;
     color: var(--yellow);
@@ -436,7 +445,7 @@ html, body { overflow-x: clip; }
 .doodle-dark { background-image: var(--doodle-pattern); }
 
 .doodle-note {
-    font-family: 'Caveat', cursive;
+    font-family: 'Caveat', 'Caveat Fallback', cursive;
     font-size: 26px;
     font-weight: 700;
     line-height: 1.1;
@@ -475,7 +484,7 @@ html, body { overflow-x: clip; }
 }
 
 .form-control-fnb::placeholder, .newsletter-input::placeholder {
-    font-family: 'Caveat', cursive;
+    font-family: 'Caveat', 'Caveat Fallback', cursive;
     font-size: 19px;
     color: #a8977a;
 }
@@ -526,7 +535,7 @@ body {
     position: absolute;
     right: -1%;
     top: 4%;
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: clamp(84px, 15vw, 210px);
     line-height: 1;
     color: transparent;
@@ -565,14 +574,14 @@ body {
 
 /* sticker type */
 .kicker {
-    font-family: 'Permanent Marker', 'Caveat', cursive;
+    font-family: 'Permanent Marker', 'Permanent Marker Fallback', 'Caveat', 'Caveat Fallback', cursive;
     letter-spacing: .02em;
     font-size: 13px;
     outline: 2px solid #fff;
     outline-offset: 2px;
 }
 .badge-fnb {
-    font-family: 'Permanent Marker', cursive;
+    font-family: 'Permanent Marker', 'Permanent Marker Fallback', cursive;
     letter-spacing: .02em;
     text-transform: none;
     font-size: 12px;
@@ -581,7 +590,7 @@ body {
     outline-offset: 1px;
 }
 .site-nav .logo {
-    font-family: 'Anton', sans-serif;
+    font-family: 'Anton', 'Anton Fallback', sans-serif;
     font-size: 26px;
     letter-spacing: .03em;
     text-shadow: 2px 2px 0 var(--red);
@@ -638,7 +647,7 @@ body {
     position: relative;
     z-index: 2;
 }
-.marquee-track { font-family: 'Permanent Marker', 'Anton', sans-serif; font-size: 20px; }
+.marquee-track { font-family: 'Permanent Marker', 'Permanent Marker Fallback', 'Anton', 'Anton Fallback', sans-serif; font-size: 20px; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 /* clean straight cards, lift on hover */
@@ -652,7 +661,7 @@ body {
 /* price as a sticker */
 .food-price {
     display: inline-block;
-    font-family: 'Permanent Marker', cursive;
+    font-family: 'Permanent Marker', 'Permanent Marker Fallback', cursive;
     font-size: 18px;
     color: var(--ink);
     background: var(--yellow);
@@ -663,7 +672,7 @@ body {
     transform: rotate(-4deg);
     line-height: 1.15;
 }
-.halal-badge { font-family: 'Permanent Marker', cursive; transform: rotate(3deg); box-shadow: 2px 2px 0 var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
+.halal-badge { font-family: 'Permanent Marker', 'Permanent Marker Fallback', cursive; transform: rotate(3deg); box-shadow: 2px 2px 0 var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
 
 /* sticky-note testimonials */
 main .row > *:nth-child(odd) .quote-card { background: #fff0b8; }
@@ -694,7 +703,7 @@ main .row > *:nth-child(3n) .quote-card { background: #ffe9a8; }
     text-align: center;
     background: var(--red);
     color: #fff;
-    font-family: 'Permanent Marker', cursive;
+    font-family: 'Permanent Marker', 'Permanent Marker Fallback', cursive;
     font-size: 15px;
     line-height: 1.2;
     padding: 16px;
@@ -717,7 +726,7 @@ main .row > *:nth-child(3n) .quote-card { background: #ffe9a8; }
 }
 .doodle-arrow { display: inline-flex; align-items: center; gap: 10px; }
 .doodle-caption {
-    font-family: 'Caveat', cursive;
+    font-family: 'Caveat', 'Caveat Fallback', cursive;
     font-size: 26px;
     font-weight: 700;
     line-height: 1.15;
@@ -752,7 +761,7 @@ main .row > *:nth-child(3n) .quote-card { background: #ffe9a8; }
     right: 28px;
     background: var(--yellow);
     color: var(--ink);
-    font-family: 'Permanent Marker', cursive;
+    font-family: 'Permanent Marker', 'Permanent Marker Fallback', cursive;
     font-size: 16px;
     padding: 7px 16px;
     border: 2px solid var(--ink);

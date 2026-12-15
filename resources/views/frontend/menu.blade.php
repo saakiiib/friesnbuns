@@ -32,7 +32,7 @@
                     <div class="col-6 col-lg-4 col-xl-3">
                         <div class="food-card">
                             <a href="{{ route('frontend.menu.show', $item) }}" @spa>
-                                <img class="card-img" src="{{ $item->image ?: asset('placeholder.webp') }}" alt="{{ $item->name }}" loading="lazy">
+                                <img class="card-img" src="{{ \App\Support\ResponsiveImage::url($item->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($item->image, [480, 768, 1000]) }}" sizes="(max-width:575px) 50vw, (max-width:991px) 33vw, 400px" alt="{{ $item->name }}" loading="lazy" decoding="async">
                             </a>
                             <div class="card-body-fnb">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">

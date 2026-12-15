@@ -2,7 +2,7 @@
 @section('title', 'Home')
 
 @section('head')
-    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" fetchpriority="high">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" imagesrcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=75 1200w" imagesizes="(max-width:991px) 100vw, 550px" fetchpriority="high">
 @endsection
 
 @section('content')
@@ -35,7 +35,7 @@
                 </div>
                 <div class="col-lg-5 position-relative">
                     <span class="doodle-note hero-note">100% smashed to order, promise!</span>
-                    <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" width="900" height="748" fetchpriority="high" decoding="async" alt="FriesNBuns smashed burger">
+                    <img class="hero-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75" srcset="{{ \App\Support\ResponsiveImage::srcset('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=75', [640, 900, 1200], 75) }}" sizes="(max-width:991px) 100vw, 550px" width="900" height="748" fetchpriority="high" decoding="async" alt="FriesNBuns smashed burger">
                     <span class="sticker-burst" style="left:-18px; bottom:-20px;" aria-hidden="true">SMASHED<br>FRESH!</span>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                     <div class="col-6 col-lg-3">
                         <div class="food-card">
                             <a href="{{ route('frontend.menu.show', $item) }}" @spa>
-                                <img class="card-img" src="{{ $item->image ?: asset('placeholder.webp') }}" alt="{{ $item->name }}" loading="lazy">
+                                <img class="card-img" src="{{ \App\Support\ResponsiveImage::url($item->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($item->image, [480, 768, 1000]) }}" sizes="(max-width:575px) 50vw, (max-width:991px) 33vw, 400px" alt="{{ $item->name }}" loading="lazy" decoding="async">
                             </a>
                             <div class="card-body-fnb">
                                 @if ($item->badge)
@@ -107,7 +107,7 @@
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
                     <div class="photo-tape">
-                        <video class="story-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=70" aria-label="Burgers sizzling on the grill at FriesNBuns">
+                        <video class="story-video" muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=65" aria-label="Burgers sizzling on the grill at FriesNBuns">
                             <source src="{{ asset('videos/smash-grill.mp4') }}" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
@@ -143,7 +143,7 @@
                 @foreach ($locations as $location)
                     <div class="col-md-6 col-lg-3">
                         <div class="location-card">
-                            <img src="{{ $location->image ?: asset('placeholder.webp') }}" alt="{{ $location->name }}" loading="lazy">
+                            <img src="{{ \App\Support\ResponsiveImage::url($location->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($location->image, [480, 768, 1000]) }}" sizes="(max-width:767px) 100vw, (max-width:991px) 50vw, 400px" alt="{{ $location->name }}" loading="lazy" decoding="async">
                             <div class="p-3">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <h3 class="h5 fw-bold mb-1">{{ $location->name }}</h3>

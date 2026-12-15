@@ -7,7 +7,7 @@
 
         <div class="row g-4 mt-3 align-items-start">
             <div class="col-lg-6">
-                <img src="{{ $menuItem->image ?: asset('placeholder.webp') }}" alt="{{ $menuItem->name }}" class="img-fluid"
+                <img src="{{ \App\Support\ResponsiveImage::url($menuItem->image ?: asset('placeholder.webp'), 1200) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($menuItem->image, [768, 1200, 1600]) }}" sizes="(max-width:991px) 100vw, 620px" decoding="async" alt="{{ $menuItem->name }}" class="img-fluid"
                     style="border:3px solid var(--ink); border-radius:20px; box-shadow:7px 7px 0 var(--ink); width:100%; height:440px; object-fit:cover;">
             </div>
             <div class="col-lg-6">
@@ -35,7 +35,7 @@
                     <div class="col-6 col-lg-4">
                         <div class="food-card">
                             <a href="{{ route('frontend.menu.show', $item) }}" @spa>
-                                <img class="card-img" src="{{ $item->image ?: asset('placeholder.webp') }}" alt="{{ $item->name }}" loading="lazy">
+                                <img class="card-img" src="{{ \App\Support\ResponsiveImage::url($item->image ?: asset('placeholder.webp'), 768) }}" srcset="{{ \App\Support\ResponsiveImage::srcset($item->image, [480, 768, 1000]) }}" sizes="(max-width:575px) 50vw, (max-width:991px) 33vw, 400px" alt="{{ $item->name }}" loading="lazy" decoding="async">
                             </a>
                             <div class="card-body-fnb">
                                 <h3 class="h6 fw-bold mb-2">{{ $item->name }}</h3>
