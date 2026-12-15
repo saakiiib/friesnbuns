@@ -104,7 +104,7 @@
                 <div class="col-lg-6">
                     <div class="photo-tape">
                         <video class="story-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" aria-label="Burgers sizzling on the grill at FriesNBuns">
-                            <source src="https://videos.pexels.com/video-files/8522934/8522934-hd_1920_1080_30fps.mp4" type="video/mp4">
+                            <source src="{{ asset('videos/smash-grill.mp4') }}" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                         <span class="doodle-caption" style="position:absolute; left:16px; bottom:12px; background:var(--ink); padding:2px 14px; border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;">straight off the grill!</span>
@@ -167,9 +167,9 @@
                 <div class="row align-items-center g-4">
                     <div class="col-lg-8">
                         <h2 class="display-font mb-2" style="font-size:clamp(28px,4vw,44px);">{{ $offers->first()->title }}</h2>
-                        <p class="mb-0" style="opacity:.92;">{{ $offers->first()->description }}</p>
+                        <p class="mb-0">{{ $offers->first()->description }}</p>
                         @if ($offers->first()->valid_note)
-                            <p class="small mb-0 mt-2" style="opacity:.8;">{{ $offers->first()->valid_note }}</p>
+                            <p class="small mb-0 mt-2">{{ $offers->first()->valid_note }}</p>
                         @endif
                     </div>
                     <div class="col-lg-4 text-lg-end">

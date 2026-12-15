@@ -36,21 +36,21 @@
                 @endif
             </div>
             <div class="col-md-2">
-                <h6>Explore</h6>
+                <h2>Explore</h2>
                 <a href="{{ route('frontend.menu') }}" @spa>Menu</a>
                 <a href="{{ route('frontend.offers') }}" @spa>Offers</a>
                 <a href="{{ route('frontend.locations') }}" @spa>Locations</a>
                 <a href="{{ route('frontend.about') }}" @spa>About Us</a>
             </div>
             <div class="col-md-2">
-                <h6>Company</h6>
+                <h2>Company</h2>
                 <a href="{{ route('frontend.franchising') }}" @spa>Franchising</a>
                 <a href="{{ route('frontend.contact') }}" @spa>Contact</a>
                 <a href="{{ route('frontend.privacy') }}" @spa>Privacy Policy</a>
                 <a href="{{ route('frontend.terms') }}" @spa>Terms</a>
             </div>
             <div class="col-md-4">
-                <h6>FNB Club</h6>
+                <h2>FNB Club</h2>
                 <p style="font-size:14px;">Sign up for exclusive offers, new menu drops and opening news.</p>
                 <form class="fnb-form d-flex" method="POST" action="{{ route('frontend.newsletter.store') }}">
                     @csrf

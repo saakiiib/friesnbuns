@@ -21,7 +21,7 @@
                 <div class="row g-3 mt-2">
                     <div class="col-md-6">
                         <div class="quote-card" style="box-shadow:4px 4px 0 var(--ink);">
-                            <h3 class="h6 fw-bold text-uppercase mb-2"><i class="bi bi-geo-alt me-1"></i> Address</h3>
+                            <h2 class="h6 fw-bold text-uppercase mb-2"><i class="bi bi-geo-alt me-1"></i> Address</h2>
                             <p class="mb-0 text-muted">
                                 {{ $location->address }}<br>
                                 @if ($location->city){{ $location->city }}<br>@endif
@@ -34,11 +34,11 @@
                     </div>
                     <div class="col-md-6">
                         <div class="quote-card" style="box-shadow:4px 4px 0 var(--ink);">
-                            <h3 class="h6 fw-bold text-uppercase mb-2"><i class="bi bi-telephone me-1"></i> Contact</h3>
+                            <h2 class="h6 fw-bold text-uppercase mb-2"><i class="bi bi-telephone me-1"></i> Contact</h2>
                             @if ($location->phone)<p class="mb-1 text-muted">{{ $location->phone }}</p>@endif
                             @if ($location->email)<p class="mb-0 text-muted">{{ $location->email }}</p>@endif
                             @if ($location->opening_hours)
-                                <h3 class="h6 fw-bold text-uppercase mb-2 mt-3"><i class="bi bi-clock me-1"></i> Opening Hours</h3>
+                                <h2 class="h6 fw-bold text-uppercase mb-2 mt-3"><i class="bi bi-clock me-1"></i> Opening Hours</h2>
                                 <p class="mb-0 text-muted" style="white-space:pre-line;">{{ $location->opening_hours }}</p>
                             @endif
                         </div>

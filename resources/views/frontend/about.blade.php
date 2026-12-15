@@ -17,7 +17,7 @@
             <div class="col-lg-6">
                 <div class="photo-tape">
                     <video class="story-video story-video-ink" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=80" aria-label="Burgers sizzling on the grill at FriesNBuns">
-                        <source src="https://videos.pexels.com/video-files/8522934/8522934-hd_1920_1080_30fps.mp4" type="video/mp4">
+                        <source src="{{ asset('videos/smash-grill.mp4') }}" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <span class="doodle-caption" style="position:absolute; left:16px; bottom:12px; background:var(--ink); padding:2px 14px; border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;">on the grill, all day</span>

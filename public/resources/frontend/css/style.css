@@ -4,7 +4,7 @@
     --paper: #fffdf8;
     --yellow: #ffc531;
     --yellow-dark: #f5a623;
-    --red: #e63b2e;
+    --red: #d6301f;
     --orange: #ff7a1a;
     --doodle-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffc531' stroke-opacity='.16' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M28 10 L34 23 L48 25 L37 34 L40 47 L28 40 L16 47 L19 34 L8 25 L22 23 Z'/%3E%3Cpath d='M66 80 q6-8 12 0 t12 0 t12 0' stroke='%23e63b2e' stroke-opacity='.3'/%3E%3Ccircle cx='99' cy='27' r='6'/%3E%3Cpath d='M10 98 q6-8 12 0 t12 0'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -317,7 +317,7 @@ html, body { overflow-x: clip; }
 }
 .footer-logo span { color: var(--yellow); }
 
-.site-footer h6 {
+.site-footer h2 {
     color: #fff;
     font-family: 'Archivo', sans-serif;
     font-size: 13px;
@@ -329,7 +329,7 @@ html, body { overflow-x: clip; }
     position: relative;
     display: inline-block;
 }
-.site-footer h6::after {
+.site-footer h2::after {
     content: '';
     position: absolute;
     left: 0;
@@ -653,7 +653,7 @@ body {
     display: inline-block;
     font-family: 'Permanent Marker', cursive;
     font-size: 18px;
-    color: var(--red);
+    color: var(--ink);
     background: var(--yellow);
     border: 2px solid var(--ink);
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;

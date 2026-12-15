@@ -1,0 +1,15 @@
+# FriesNBuns
+
+> FriesNBuns is a smashed-burger and loaded-fries restaurant group. Every patty is smashed fresh to order — crispy edges, twice-cooked fries and thick shakes. Showcase website (no online ordering); find menus, offers and locations below.
+
+## Pages
+
+- [Home](https://friesnbuns.mentosoftware.com/): Burgers worth slowing down for — hero, featured menu items, locations, offers and reviews.
+- [Menu](https://friesnbuns.mentosoftware.com/menu): Full menu of smash burgers, loaded fries, shakes and sides, filterable by category.
+- [Locations](https://friesnbuns.mentosoftware.com/locations): All restaurant locations with addresses, opening hours and contact details.
+- [About](https://friesnbuns.mentosoftware.com/about): The FriesNBuns story — how we smash, stack and sauce.
+- [Offers](https://friesnbuns.mentosoftware.com/offers): Current deals and promotions across locations.
+- [Franchising](https://friesnbuns.mentosoftware.com/franchising): Franchise opportunities with FriesNBuns.
+- [Contact](https://friesnbuns.mentosoftware.com/contact): Contact form for general questions and feedback.
+- [Privacy Policy](https://friesnbuns.mentosoftware.com/privacy-policy)
+- [Terms](https://friesnbuns.mentosoftware.com/terms)

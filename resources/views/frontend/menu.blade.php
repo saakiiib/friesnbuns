@@ -36,7 +36,7 @@
                             </a>
                             <div class="card-body-fnb">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h3 class="h6 fw-bold mb-0">{{ $item->name }}</h3>
+                                    <h2 class="h6 fw-bold mb-0">{{ $item->name }}</h2>
                                     @if ($item->badge)<span class="badge-fnb">{{ $item->badge }}</span>@endif
                                 </div>
                                 @if ($item->category)
