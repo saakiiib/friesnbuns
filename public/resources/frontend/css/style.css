@@ -399,6 +399,16 @@ html, body { overflow-x: clip; }
     color: #8f8271;
 }
 
+.footer-bottom .footer-credit {
+    display: inline;
+    margin-bottom: 0;
+    color: #8f8271;
+    font-size: 13px;
+}
+.footer-bottom .footer-credit strong { color: #cbbfa9; font-weight: 700; }
+.footer-bottom .footer-credit:hover { color: var(--yellow); transform: none; }
+.footer-bottom .footer-credit:hover strong { color: var(--yellow); }
+
 .newsletter-input {
     background: #241d15;
     border: 2px solid #4a3a22;

@@ -74,6 +74,7 @@
         </div>
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
             <span>&copy; {{ date('Y') }} {{ $company?->copyright ?: 'FriesNBuns. All rights reserved.' }}</span>
+            <a href="https://mentosoftware.co.uk/" target="_blank" rel="noopener" class="footer-credit">Crafted with care by <strong>Mento Software</strong></a>
             <span class="footer-tag">slow smashed. served fast.</span>
         </div>
     </div>
