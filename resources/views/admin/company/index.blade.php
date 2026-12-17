@@ -104,7 +104,8 @@
                                                 <label>Fav Icon</label>
                                                 <input type="file" class="form-control @error('fav_icon') is-invalid @enderror"
                                                     name="fav_icon" onchange="previewImage(event, '#fav_icon_preview')"
-                                                    accept="image/*">
+                                                    accept=".ico,image/x-icon,image/vnd.microsoft.icon,image/*">
+                                                <small class="text-muted d-block mt-1">ICO, PNG, JPG, GIF, SVG or WEBP (max 2 MB).</small>
                                             </div>
                                             <img class="img-thumbnail mt-2" id="fav_icon_preview" style="max-height: 100px;"
                                                 src="{{ $data->fav_icon ? asset('uploads/company/' . $data->fav_icon) : '' }}"
