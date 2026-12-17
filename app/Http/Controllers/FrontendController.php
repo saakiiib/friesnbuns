@@ -316,9 +316,16 @@ class FrontendController extends Controller
 
         $keywords = $pageSeo?->meta_keywords ?: $keywords ?: $company?->meta_keywords;
 
-        $image = $image ?: ($pageSeo?->meta_image ? asset($pageSeo->meta_image) : ($company?->meta_image ? asset('uploads/company/meta/' . $company->meta_image) : asset('resources/frontend/img/favicon.png')));
+        $image = $image ?: ($pageSeo?->meta_image
+            ? asset($pageSeo->meta_image)
+            : ($company?->meta_og_image
+                ? asset('uploads/company/meta/' . $company->meta_og_image)
+                : asset('resources/frontend/img/og-image.png')));
 
         OpenGraph::setUrl(url()->current());
+        OpenGraph::setType('website');
+        OpenGraph::setSiteName($company?->company_name ?? config('app.name'));
+        Twitter::setType('summary_large_image');
 
         if ($title) {
             SEOMeta::setTitle($title);
